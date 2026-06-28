@@ -113,10 +113,52 @@ Botón con la estética no.Lab (HTML + CSS, copia y pega en cualquier web):
 </a>
 ```
 
-> Si tu web principal **es Next.js** y más adelante quieres mismo dominio
-> (`tudominio.com/brand-builder`) en vez de subdominio, se puede migrar a
-> **Next.js Multi Zones** sin reescribir esta app. Es un cambio en el repo de la
-> web principal (rewrites), no aquí.
+> **Nota sobre `*.vercel.app`:** no se pueden anidar subdominios bajo el
+> `vercel.app` de otro proyecto (no existe `marca.tu-web.vercel.app`). Mientras
+> uses `*.vercel.app`, este proyecto tendrá su propia URL (`nolab-brand-builder.vercel.app`)
+> y el botón apunta a ella. Los subdominios reales (`marca.tudominio.com`)
+> necesitan un **dominio propio** conectado en Vercel.
+
+## Integración en el mismo dominio — Next.js Multi Zones
+
+Cuando tengas un dominio propio y quieras que el builder viva en
+`tudominio.com/brand-builder` (misma marca, sin que parezca otra web), y dado que
+**ambas webs son Next.js**, usa Multi Zones. No hay que fusionar repos ni
+reescribir esta app.
+
+### En este repo (Brand Builder)
+
+Ya está preparado. Define la variable de entorno en el proyecto de Vercel:
+
+```
+NEXT_PUBLIC_BASE_PATH=/brand-builder
+```
+
+Eso sirve la app y sus assets bajo `/brand-builder` (sin esa variable, sigue
+funcionando standalone en su propia URL). Vuelve a desplegar.
+
+### En el repo de tu web principal (nolab-web)
+
+Añade un *rewrite* en su `next.config.js` apuntando a la URL del Brand Builder:
+
+```js
+const BRAND_BUILDER = "https://nolab-brand-builder.vercel.app"; // URL real del deploy
+
+/** @type {import('next').NextConfig} */
+module.exports = {
+  async rewrites() {
+    return [
+      { source: "/brand-builder", destination: `${BRAND_BUILDER}/brand-builder` },
+      { source: "/brand-builder/:path*", destination: `${BRAND_BUILDER}/brand-builder/:path*` },
+    ];
+  },
+};
+```
+
+Resultado: `tudominio.com/brand-builder` carga esta app de forma transparente,
+mismo dominio. El botón en tu web pasa a ser un `<Link href="/brand-builder">`
+interno. *(Este cambio toca el repo de tu web; lo aplicas tú o lo preparamos en
+una sesión con acceso a ese repo.)*
 
 ## Notas
 
