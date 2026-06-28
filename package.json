@@ -5,10 +5,14 @@
   "description": "no.Lab Brand Builder™ — plataforma interactiva para construir marcas inevitables",
   "scripts": {
     "dev": "next dev",
+    "dev:mobile": "next dev -H 0.0.0.0",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18.18.0"
   },
   "dependencies": {
     "framer-motion": "^11.3.8",

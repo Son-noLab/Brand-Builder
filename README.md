@@ -57,10 +57,19 @@ src/
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # build de producción
+npm run dev        # http://localhost:3000
+npm run dev:mobile # accesible desde el móvil en tu red WiFi
+npm run build      # build de producción
 npm run typecheck
 ```
+
+Guía completa (cómo añadir escenas/preguntas, convenciones, roadmap) en
+[`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
+
+## Despliegue y revisión en móvil
+
+Proyecto Next.js estándar — Vercel lo detecta sin configuración. Pasos exactos
+(Vercel, red local y túnel) en [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## Persistencia
 
