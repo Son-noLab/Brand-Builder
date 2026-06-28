@@ -61,6 +61,63 @@ npx cloudflared tunnel --url http://localhost:3000
 
 Genera una URL pública temporal. Alternativa: `ngrok http 3000`.
 
+## Integración con tu web principal (subdominio enlazado)
+
+Objetivo: un botón en tu web abre el Brand Builder en `marca.tudominio.com`.
+Funciona con **cualquier stack** de la web principal (Next.js, Webflow,
+WordPress, Framer, etc.) porque solo es un enlace; las dos webs siguen siendo
+proyectos independientes con despliegues independientes.
+
+### Paso 1 — Despliega este repo en Vercel
+
+Sigue la **Opción A** de arriba. Quedará en una URL `*.vercel.app`.
+
+### Paso 2 — Asigna el subdominio
+
+1. En Vercel, abre el **proyecto del Brand Builder** → **Settings → Domains**.
+2. Añade `marca.tudominio.com` (elige el nombre que quieras: `marca`, `adn`,
+   `builder`…).
+3. Vercel te dará un registro DNS para crear (normalmente un **CNAME**
+   `marca → cname.vercel-dns.com`). Añádelo donde gestionas el DNS del dominio:
+   - Si el dominio ya está gestionado por Vercel (en el proyecto de tu web
+     principal): basta con añadir el subdominio aquí, Vercel resuelve el resto.
+   - Si está en otro proveedor (GoDaddy, Cloudflare, Namecheap…): crea el CNAME
+     allí con el valor que indica Vercel.
+4. Espera la verificación (suele ser minutos). El SSL se emite solo.
+
+### Paso 3 — El botón en tu web
+
+Un enlace normal. Ejemplo neutro:
+
+```html
+<a href="https://marca.tudominio.com" target="_blank" rel="noopener">
+  Construir mi marca
+</a>
+```
+
+Botón con la estética no.Lab (HTML + CSS, copia y pega en cualquier web):
+
+```html
+<a
+  href="https://marca.tudominio.com"
+  target="_blank"
+  rel="noopener"
+  style="display:inline-flex;align-items:center;gap:.6rem;
+         background:#f4f1e9;color:#08080a;font:500 15px/1 system-ui,sans-serif;
+         padding:16px 28px;border-radius:9999px;text-decoration:none;
+         transition:transform .3s cubic-bezier(.22,1,.36,1)"
+  onmouseover="this.style.transform='scale(1.03)'"
+  onmouseout="this.style.transform='scale(1)'"
+>
+  Construir mi marca <span>&rarr;</span>
+</a>
+```
+
+> Si tu web principal **es Next.js** y más adelante quieres mismo dominio
+> (`tudominio.com/brand-builder`) en vez de subdominio, se puede migrar a
+> **Next.js Multi Zones** sin reescribir esta app. Es un cambio en el repo de la
+> web principal (rewrites), no aquí.
+
 ## Notas
 
 - Node ≥ 18.18 (`.nvmrc` fija Node 20). Vercel usa Node 20 por defecto.
