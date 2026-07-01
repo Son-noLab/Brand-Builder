@@ -106,7 +106,7 @@ export const STEPS: Step[] = [
     helper: "Tu especialidad. Una frase, sin rodeos.",
     path: "brand.specialty",
     placeholder: "Construir marcas que no se pueden ignorar",
-    suggestions: ["Diseño", "Estrategia", "Tecnología", "Bienestar", "Educación", "Moda"],
+    suggestions: ["Diseño", "Estrategia", "Tecnología", "Bienestar", "Educación"],
   },
   {
     kind: "text",
@@ -118,6 +118,13 @@ export const STEPS: Step[] = [
     path: "brand.originMotivation",
     placeholder: "Vi marcas valiosas volverse invisibles por no saber contarse",
     multiline: true,
+    suggestions: [
+      "Vi un problema que nadie resolvía bien",
+      "Me cansé de las soluciones a medias",
+      "Quise hacerlo como me hubiera gustado encontrarlo",
+      "Viví ese dolor en carne propia",
+      "Sentí que faltaba algo con alma",
+    ],
   },
   {
     kind: "text",
@@ -129,6 +136,13 @@ export const STEPS: Step[] = [
     path: "brand.idealWorld",
     placeholder: "Un mundo donde las buenas ideas se vuelven inevitables",
     multiline: true,
+    suggestions: [
+      "Un mundo donde esto ya no sea un problema",
+      "Un estándar nuevo en mi categoría",
+      "Que lo excepcional se vuelva lo normal",
+      "Personas más libres gracias a lo que hago",
+      "Una comunidad que comparte mi visión",
+    ],
   },
 
   // ── Acto II — El producto / mensaje ─────────────────────────
@@ -202,6 +216,13 @@ export const STEPS: Step[] = [
     path: "customer.realWorld",
     placeholder: "Tiene un gran producto pero nadie lo entiende",
     multiline: true,
+    suggestions: [
+      "Tiene algo valioso pero nadie lo nota",
+      "Está estancado y no sabe por qué",
+      "Prueba muchas cosas sin resultados",
+      "Se siente abrumado por las opciones",
+      "Sabe que puede más, pero no cómo",
+    ],
   },
   {
     kind: "text",
@@ -213,6 +234,13 @@ export const STEPS: Step[] = [
     path: "customer.spine",
     placeholder: "Siente que su marca no está a la altura de su ambición",
     multiline: true,
+    suggestions: [
+      "Frustración por no avanzar",
+      "Miedo a quedarse atrás",
+      "Cansancio de improvisar",
+      "Deseo de ser tomado en serio",
+      "Necesidad de claridad",
+    ],
   },
   {
     kind: "text",
@@ -224,6 +252,13 @@ export const STEPS: Step[] = [
     path: "customer.idealWorld",
     placeholder: "Ser una referencia imposible de ignorar en su categoría",
     multiline: true,
+    suggestions: [
+      "Ser un referente en lo suyo",
+      "Tener claridad y dirección",
+      "Que su marca hable por él",
+      "Crecer sin perder su esencia",
+      "Sentirse por fin en control",
+    ],
   },
   {
     kind: "scale",

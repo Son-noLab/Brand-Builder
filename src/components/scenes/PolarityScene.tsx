@@ -10,20 +10,25 @@ function ChipColumn({
   path,
   items,
   placeholder,
+  sugs,
 }: {
   title: string;
   accent: "yes" | "no";
   path: "positioning.is" | "positioning.isNot";
   items: string[];
   placeholder: string;
+  sugs: string[];
 }) {
   const { set } = useBrandStore();
   const [draft, setDraft] = useState("");
 
-  const add = () => {
-    const v = draft.trim();
-    if (!v || items.includes(v)) return setDraft("");
+  const addValue = (raw: string) => {
+    const v = raw.trim();
+    if (!v || items.includes(v)) return;
     set(path, [...items, v]);
+  };
+  const add = () => {
+    addValue(draft);
     setDraft("");
   };
   const remove = (v: string) => set(path, items.filter((x) => x !== v));
@@ -50,6 +55,20 @@ function ChipColumn({
         placeholder={placeholder}
         className="w-full border-b border-bone/12 bg-transparent pb-2 text-lg font-light text-bone outline-none transition-colors placeholder:text-bone-faint focus:border-lab/50"
       />
+      {/* Sugerencias: tocar para añadir sin escribir. */}
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {sugs
+          .filter((s) => !items.includes(s))
+          .map((s) => (
+            <button
+              key={s}
+              onClick={() => addValue(s)}
+              className="rounded-full border border-bone/12 px-3 py-1 text-xs text-bone-muted transition-colors hover:border-lab/40 hover:text-bone"
+            >
+              + {s}
+            </button>
+          ))}
+      </div>
       <div className="mt-4 flex min-h-[6rem] flex-wrap content-start gap-2">
         <AnimatePresence mode="popLayout">
           {items.map((v) => (
@@ -86,6 +105,7 @@ export function PolarityScene() {
         path="positioning.is"
         items={data.positioning.is}
         placeholder="Escribe y pulsa Enter"
+        sugs={["Premium", "Cercana", "Honesta", "Audaz", "Minimalista", "Humana"]}
       />
       <div className="hidden w-px self-stretch bg-bone/10 sm:block" />
       <ChipColumn
@@ -94,6 +114,7 @@ export function PolarityScene() {
         path="positioning.isNot"
         items={data.positioning.isNot}
         placeholder="Escribe y pulsa Enter"
+        sugs={["Genérica", "Fría", "Complicada", "Ruidosa", "Improvisada"]}
       />
     </div>
   );

@@ -3,11 +3,16 @@
 import { motion } from "framer-motion";
 import { useBrandStore } from "@/store/useBrandStore";
 
-const FIELDS: { key: "producto" | "precio" | "plaza" | "promocion"; label: string; ph: string }[] = [
-  { key: "producto", label: "Producto", ph: "Qué vendes, en una frase" },
-  { key: "precio", label: "Precio", ph: "Cómo se valora / posiciona" },
-  { key: "plaza", label: "Plaza", ph: "Dónde y cómo llega" },
-  { key: "promocion", label: "Promoción", ph: "Cómo se hace deseable" },
+const FIELDS: {
+  key: "producto" | "precio" | "plaza" | "promocion";
+  label: string;
+  ph: string;
+  sugs: string[];
+}[] = [
+  { key: "producto", label: "Producto", ph: "Qué vendes, en una frase", sugs: ["Físico", "Digital", "Servicio", "Experiencia"] },
+  { key: "precio", label: "Precio", ph: "Cómo se valora / posiciona", sugs: ["Premium", "Accesible", "Por valor", "Suscripción"] },
+  { key: "plaza", label: "Plaza", ph: "Dónde y cómo llega", sugs: ["Online", "Presencial", "Redes", "Boca a boca"] },
+  { key: "promocion", label: "Promoción", ph: "Cómo se hace deseable", sugs: ["Contenido", "Comunidad", "Alianzas", "Publicidad"] },
 ];
 
 export function FourPScene() {
@@ -34,6 +39,24 @@ export function FourPScene() {
             placeholder={f.ph}
             className="mt-2 w-full resize-none bg-transparent text-lg font-light text-bone outline-none placeholder:text-bone-faint"
           />
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {f.sugs.map((s) => {
+              const active = p[f.key].trim() === s;
+              return (
+                <button
+                  key={s}
+                  onClick={() => set(`customer.fourP.${f.key}`, active ? "" : s)}
+                  className={`rounded-full border px-3 py-1 text-xs transition-all duration-200 ${
+                    active
+                      ? "border-lab/70 bg-lab-glow text-bone"
+                      : "border-bone/12 text-bone-muted hover:border-lab/40 hover:text-bone"
+                  }`}
+                >
+                  {s}
+                </button>
+              );
+            })}
+          </div>
         </motion.div>
       ))}
     </div>
